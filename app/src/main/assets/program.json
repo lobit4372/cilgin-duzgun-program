@@ -1,0 +1,90 @@
+{
+  "app": "Cilgin Duzgun Program",
+  "slogan": "YIKIM YOK, GELISIM VAR",
+  "subtitle": "Sol taraf degil, iki taraf birden gelisiyor",
+  "days": [
+    {
+      "gun": "Pazartesi",
+      "odak": "UST VUCUT",
+      "aciklama": "Itis gunu. Iki taraf esit.",
+      "hareketler": [
+        "Bench Press 3x8-10",
+        "Barbell Row 3x8-10",
+        "Shoulder Press 3x10-12",
+        "Lat Pulldown 3x10-12",
+        "Triceps Pushdown 2x12-15",
+        "Biceps Curl 2x12-15"
+      ]
+    },
+    {
+      "gun": "Sali",
+      "odak": "ALT VUCUT",
+      "aciklama": "Bacak gunu. Leg Press burada.",
+      "hareketler": [
+        "Squat 3x8-10",
+        "Romanian Deadlift 3x10-12",
+        "Leg Press 3x10-12",
+        "Leg Curl 3x12-15",
+        "Calf Raise 3x15-20"
+      ]
+    },
+    {
+      "gun": "Carsamba",
+      "odak": "DINLENME",
+      "aciklama": "Tam dinlenme, hafif yuruyus serbest.",
+      "hareketler": [
+        "Dinlen",
+        "Hafif yuruyus"
+      ]
+    },
+    {
+      "gun": "Persembe",
+      "odak": "UST VUCUT",
+      "aciklama": "Ust vucut 2. tur.",
+      "hareketler": [
+        "Incline Dumbbell Press 3x10-12",
+        "Dumbbell Row 3x10-12",
+        "Lateral Raise 3x12-15",
+        "Cable Row 3x10-12",
+        "Face Pull 2x15",
+        "Hammer Curl 2x12"
+      ]
+    },
+    {
+      "gun": "Cuma",
+      "odak": "ALT VUCUT",
+      "aciklama": "Alt vucut 2. tur.",
+      "hareketler": [
+        "Hip Thrust 3x8-10",
+        "Bulgarian Split Squat 3x10 her bacak",
+        "Leg Extension 3x12-15",
+        "Leg Curl 3x12-15",
+        "Calf Raise 3x15-20"
+      ]
+    },
+    {
+      "gun": "Cumartesi",
+      "odak": "DINLENME",
+      "aciklama": "Tam dinlenme.",
+      "hareketler": [
+        "Dinlen"
+      ]
+    },
+    {
+      "gun": "Pazar",
+      "odak": "DINLENME",
+      "aciklama": "Bu sefer gercek yikim yok.",
+      "hareketler": [
+        "Dinlen",
+        "Haftayi degerlendir"
+      ]
+    }
+  ],
+  "kurallar": [
+    "Her hareketi iki taraf esit yap",
+    "Her hafta agirligi ya da tekrari biraz artir",
+    "Set arasi 60-90 saniye dinlen",
+    "Antrenmandan once 5-10 dakika isin",
+    "Agri hissedersen zorlama, formu bozma"
+  ]
+}

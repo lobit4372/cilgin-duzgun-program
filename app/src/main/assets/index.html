@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CILGIN DUZGUN PROGRAM</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #141414;
+    --card-border: #262626;
+    --red: #ff1e1e;
+    --orange: #ffaa00;
+    --text: #ffffff;
+    --muted: #b8b8b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Ates ve duman hissi veren arka plan katmani */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 260px at 50% 0%, rgba(255, 30, 30, 0.28), transparent 70%),
+      radial-gradient(420px 220px at 85% 18%, rgba(255, 170, 0, 0.14), transparent 70%),
+      radial-gradient(500px 280px at 15% 85%, rgba(255, 30, 30, 0.12), transparent 75%);
+    z-index: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+  }
+
+  header {
+    padding: 24px 8px 14px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--red), var(--orange));
+    color: #0a0a0a;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, text-shadow 0.25s ease;
+  }
+
+  h1 .accent {
+    color: var(--red);
+    text-shadow: 0 0 22px rgba(255, 30, 30, 0.45);
+  }
+
+  .subtitle {
+    margin: 0 auto;
+    max-width: 440px;
+    color: #ffd0d0;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .crazy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    background: linear-gradient(90deg, var(--red), #cc0000);
+    color: #fff;
+    border: 2px solid rgba(255, 170, 0, 0.5);
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255, 30, 30, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .crazy-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Ilerleme cubugu */
+  .progress-wrap {
+    margin: 14px 0 18px;
+    background: #121212;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+
+  .progress-track {
+    height: 14px;
+    background: #222;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--orange));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .progress-text {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #f0f0f0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* Gun sekmeleri */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid #2e2e2e;
+    background: #151515;
+    color: #e5e5e5;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+
+  .tabs button.active {
+    background: linear-gradient(90deg, var(--red), #d41414);
+    border-color: var(--orange);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(255, 30, 30, 0.35);
+  }
+
+  /* Secili gun karti */
+  .card {
+    background: linear-gradient(180deg, #171717, #111111);
+    border: 1px solid var(--card-border);
+    border-left: 6px solid var(--red);
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .focus-pill {
+    background: rgba(255, 170, 0, 0.15);
+    color: var(--orange);
+    border: 1px solid rgba(255, 170, 0, 0.45);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .card-desc {
+    margin: 6px 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    background: #1c1c1c;
+    border: 1px solid #2b2b2b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .exercise-item input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: var(--red);
+    cursor: pointer;
+  }
+
+  .exercise-item.done {
+    opacity: 0.55;
+    border-color: rgba(255, 170, 0, 0.35);
+    background: #151210;
+    text-decoration: line-through;
+  }
+
+  /* Kurallar bolumu */
+  .rules {
+    margin-top: 18px;
+    background: linear-gradient(180deg, #1f0505, #140202);
+    border: 1px solid rgba(255, 30, 30, 0.6);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .rules h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .rules ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .rules li {
+    color: #ffe0e0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.65;
+    text-transform: uppercase;
+  }
+
+  .reset-wrap {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .reset-btn {
+    background: transparent;
+    color: #999;
+    border: 1px solid #333;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* CILGIN MOD AKTIF */
+  body.crazy {
+    animation: crazyFlash 0.75s infinite alternate;
+  }
+
+  body.crazy::before {
+    background:
+      radial-gradient(700px 340px at 50% 0%, rgba(255, 170, 0, 0.45), transparent 70%),
+      radial-gradient(500px 260px at 50% 100%, rgba(255, 30, 30, 0.38), transparent 75%);
+  }
+
+  body.crazy h1 {
+    transform: scale(1.07);
+    text-shadow: 0 0 28px rgba(255, 170, 0, 0.75), 0 0 12px rgba(255, 30, 30, 0.9);
+    animation: titlePulse 0.45s infinite alternate;
+  }
+
+  body.crazy .crazy-btn {
+    background: linear-gradient(90deg, var(--orange), var(--red));
+    color: #0a0a0a;
+    box-shadow: 0 0 28px rgba(255, 170, 0, 0.7);
+  }
+
+  body.crazy .card {
+    animation: cardJitter 0.35s infinite;
+    border-left-color: var(--orange);
+  }
+
+  @keyframes crazyFlash {
+    0% { background-color: #0a0a0a; }
+    100% { background-color: #210303; }
+  }
+
+  @keyframes titlePulse {
+    0% { transform: scale(1.04); }
+    100% { transform: scale(1.1); }
+  }
+
+  @keyframes cardJitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    75% { transform: translate(1px, 1px); }
+    100% { transform: translate(0, 0); }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge" id="appName">CILGIN DUZGUN PROGRAM</span>
+      <h1 id="heroTitle">YIKIM YOK<br><span class="accent">GELISIM VAR</span></h1>
+      <p class="subtitle" id="heroSub">SOL TARAF DEGIL, IKI TARAFI BIRDEN GELISIYOR</p>
+      <button class="crazy-btn" id="crazyBtn" type="button">CILGIN MODU AC</button>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+      <div class="progress-text" id="progressText">0 HAREKET BITTI / 0 TOPLAM. SOL TARAFA KORKU SAL.</div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="dayTitle">YUKLENIYOR...</h2>
+        <span class="focus-pill" id="dayFocus"></span>
+      </div>
+      <p class="card-desc" id="dayDesc"></p>
+      <div id="list"></div>
+    </div>
+
+    <div class="rules">
+      <h3>KURALLAR</h3>
+      <ul id="rulesList"></ul>
+    </div>
+
+    <div class="reset-wrap">
+      <button class="reset-btn" id="resetBtn" type="button">HAFTAYI SIFIRLA</button>
+    </div>
+  </div>
+
+<script>
+  const STORAGE_KEY = "cilgin_duzgun_done_v1";
+  let programData = null;
+  let selectedDay = 0;
+  let doneSet = new Set();
+
+  function loadSavedProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        doneSet = new Set(JSON.parse(raw));
+      }
+    } catch (e) {
+      doneSet = new Set();
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    } catch (e) {}
+  }
+
+  async function loadProgramJson() {
+    if (window.AndroidBridge && typeof window.AndroidBridge.getProgramJson === "function") {
+      return JSON.parse(window.AndroidBridge.getProgramJson());
+    }
+    const resp = await fetch("program.json");
+    return await resp.json();
+  }
+
+  function renderTabs() {
+    const tabsEl = document.getElementById("tabs");
+    tabsEl.innerHTML = "";
+    programData.days.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = d.gun;
+      btn.classList.toggle("active", idx === selectedDay);
+      btn.onclick = () => {
+        selectedDay = idx;
+        renderDay();
+      };
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function renderDay() {
+    const tabs = document.getElementById("tabs").children;
+    for (let i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle("active", i === selectedDay);
+    }
+
+    const day = programData.days[selectedDay];
+    document.getElementById("dayTitle").textContent = day.gun;
+    document.getElementById("dayFocus").textContent = day.odak;
+    document.getElementById("dayDesc").textContent = day.aciklama;
+
+    const listEl = document.getElementById("list");
+    listEl.innerHTML = "";
+
+    day.hareketler.forEach((item, itemIdx) => {
+      const key = selectedDay + ":" + itemIdx + ":" + item;
+      const label = document.createElement("label");
+      label.className = "exercise-item";
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = doneSet.has(key);
+      if (cb.checked) label.classList.add("done");
+
+      cb.onchange = () => {
+        if (cb.checked) {
+          doneSet.add(key);
+        } else {
+          doneSet.delete(key);
+        }
+        label.classList.toggle("done", cb.checked);
+        saveProgress();
+        updateProgress();
+      };
+
+      const span = document.createElement("span");
+      span.textContent = item;
+
+      label.appendChild(cb);
+      label.appendChild(span);
+      listEl.appendChild(label);
+    });
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = programData.days.reduce((sum, d) => sum + d.hareketler.length, 0);
+    const completed = doneSet.size;
+    const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+    document.getElementById("bar").style.width = pct + "%";
+    document.getElementById("progressText").textContent =
+      completed + " hareket bitti / " + total + " toplam. Sol taraf korkuyor.";
+  }
+
+  function renderRules() {
+    const rulesEl = document.getElementById("rulesList");
+    rulesEl.innerHTML = "";
+    programData.kurallar.forEach((rule) => {
+      const li = document.createElement("li");
+      li.textContent = rule;
+      rulesEl.appendChild(li);
+    });
+  }
+
+  function setupButtons() {
+    const crazyBtn = document.getElementById("crazyBtn");
+    crazyBtn.onclick = () => {
+      const isCrazy = document.body.classList.toggle("crazy");
+      crazyBtn.textContent = isCrazy ? "CILGIN MODU KAPAT" : "CILGIN MODU AC";
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      doneSet.clear();
+      saveProgress();
+      renderDay();
+    };
+  }
+
+  async function init() {
+    loadSavedProgress();
+    setupButtons();
+    programData = await loadProgramJson();
+
+    document.getElementById("appName").textContent = programData.app;
+    const sloganParts = programData.slogan.split(",");
+    if (sloganParts.length === 2) {
+      document.getElementById("heroTitle").innerHTML =
+        sloganParts[0].trim() + '<br><span class="accent">' + sloganParts[1].trim() + "</span>";
+    } else {
+      document.getElementById("heroTitle").textContent = programData.slogan;
+    }
+    document.getElementById("heroSub").textContent = programData.subtitle;
+
+    renderTabs();
+    renderDay();
+    renderRules();
+  }
+
+  init();
+</script>
+</body>
+</html>
